@@ -1,0 +1,92 @@
+# Yapless — Video Speed Controller
+
+Yapless is a Manifest V3 Chrome extension for controlling video playback speed on YouTube and HTML5 video players with customizable keyboard shortcuts, an on-video Shadow DOM overlay, site rules, and estimated time-saved statistics.
+
+## Features
+
+- **Universal HTML5 & YouTube Support**: Automatically detects `<video>` elements (including open Shadow DOMs and YouTube SPA navigation) and preserves audio pitch (`preservesPitch`).
+- **On-Video Overlay**: Shadow DOM pill overlay with 4 display modes (`always`, `hide-show`, `simple`, `none`), 6 screen positions, configurable opacity/background transparency, compact/normal sizing, rounded corners, and dark/light/system themes.
+- **Customizable Keyboard Shortcuts & Mouse Wheel**:
+  - Default shortcuts: `+` / `NumpadAdd` (increase), `-` / `NumpadSubtract` (decrease), `*` / `NumpadMultiply` (reset).
+  - Interactive Shortcut Recorder in Settings with conflict detection.
+  - Editable target protection (ignores shortcuts when typing in inputs, textareas, selects, or `contenteditable` elements).
+  - Optional `Shift + Mouse Wheel` speed adjustment.
+- **Extension Popup**: Compact 344px popup showing active video status, current site hostname/rule badge, speed readout, `Slower`/`Reset`/`Faster` controls, customizable speed presets, quick site toggle, overlay toggle, and Settings launcher.
+- **Site Rules**: Switch between **Blocklist** (disable on specific domains) and **Allowlist** (enable only on specific domains), with subdomain matching.
+- **Playback Controls & Persistence**: Configurable speed step, min/max bounds (`0.05×`–`32×`), default speed, optional "Remember preferred speed between videos", and custom preset pills.
+- **Estimated Time Saved**: Tracks active playback time above `1×` (`elapsed * (rate - 1)`) and displays an estimated time-saved counter in Settings.
+
+## Project Structure
+
+```text
+Yapless/
+├── manifest.json                  # Chrome Extension Manifest V3 configuration
+├── background/
+│   └── service-worker.js          # Initializes defaults on install, handles OPEN_OPTIONS
+├── content/
+│   ├── content.js                 # Entrypoint, site enablement, runtime message handlers
+│   ├── video-manager.js           # Video detection, YouTube SPA handling, rate & stats tracking
+│   ├── overlay.js                 # Shadow DOM on-video speed controller overlay
+│   ├── keyboard-controller.js     # Keyboard shortcut & Shift+Wheel listeners
+│   └── video.css                  # Minimal content host styling
+├── popup/
+│   ├── popup.html                 # Extension popup markup
+│   ├── popup.css                  # Popup dark/light theme styles
+│   └── popup.js                   # Popup UI state & tab messaging
+├── options/
+│   ├── options.html               # Tabbed Settings page markup
+│   ├── options.css                # Settings page dark/light theme styles
+│   └── options.js                 # Settings state, shortcut recorder, site list, stats UI
+├── shared/
+│   ├── defaults.js                # Yapless.DEFAULTS & Yapless.STATS_DEFAULTS
+│   ├── utils.js                   # Speed math, URL/site matching, settings validation
+│   ├── storage.js                 # chrome.storage.local wrapper & change listener
+│   └── shortcuts.js               # Key matching, binding formatting, conflict & editable checks
+├── icons/
+│   ├── icon16.png
+│   ├── icon48.png
+│   └── icon128.png
+└── video-studio/                  # Product explainer video source (HTML/CSS/JS + audio/render scripts)
+```
+
+## Installation (Load Unpacked in Chrome)
+
+1. Open Google Chrome (or any Chromium-based browser) and navigate to `chrome://extensions`.
+2. Enable **Developer mode** using the toggle in the top-right corner.
+3. Click **Load unpacked**.
+4. Select the project root folder (`Yapless`, containing `manifest.json`).
+5. Pin **Yapless — Video Speed Controller** from the Extensions toolbar menu for quick access.
+
+## Accessing Settings
+
+You can open the Settings page in any of three ways:
+- Click the **Settings** gear button in the bottom-right of the extension popup.
+- Click the **Settings** gear icon on the on-video overlay (when enabled in Overlay settings).
+- Right-click the Yapless toolbar icon and choose **Options**.
+
+## Privacy & Permissions
+
+Yapless runs **100% locally** with zero remote scripts, remote fonts, analytics, or telemetry.
+
+- **`storage`**: Stores your preferences (`settings`) and local playback statistics (`stats`) in `chrome.storage.local`.
+- **`activeTab`**: Allows the popup to query the active tab's hostname and send speed/overlay control messages to the current page.
+- **Content scripts (`<all_urls>`, `all_frames: true`)**: Required so Yapless can detect HTML5 `<video>` elements on any site or embedded frame where you choose to use it.
+
+## Known Limitations
+
+- **Restricted Browser Pages**: Chrome blocks extensions from running content scripts on `chrome://`, `chrome-extension://`, and Chrome Web Store pages. The popup will cleanly report that no video is available on these pages.
+- **Closed Shadow DOMs & Cross-Origin Iframes**: While Yapless traverses open Shadow DOMs and runs in all frames, videos inside closed Shadow DOMs cannot be inspected from outside.
+- **Aggressive Player Overrides**: Some custom video players may periodically reset `playbackRate` outside the initial load window.
+- **Estimated Statistics**: "Time saved" is an estimate calculated from active, unpaused playback time at speeds above `1.00×`.
+
+## Testing
+
+1. **Syntax check all JavaScript files** (requires Node.js):
+   ```powershell
+   Get-ChildItem -Recurse -Filter *.js | ForEach-Object { node --check $_.FullName }
+   ```
+2. **Manual Browser Verification**:
+   - Load the unpacked extension in `chrome://extensions`.
+   - Open a YouTube video and test `+`, `-`, `*`, and `Shift + Mouse Wheel`.
+   - Verify the on-video overlay updates, respects position/mode/theme changes, and does not trigger shortcuts when typing in search or comment boxes.
+   - Open the popup on both a video page and `chrome://extensions` to verify status reporting and preset switching.

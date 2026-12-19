@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Yapless — Video Speed Controller",
+  "version": "1.0.0",
+  "description": "Precision video playback speed controller for YouTube and HTML5 video with customizable shortcuts, overlay, and site rules.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Yapless — Video Speed Controller"
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "css": [
+        "content/video.css"
+      ],
+      "js": [
+        "shared/defaults.js",
+        "shared/utils.js",
+        "shared/storage.js",
+        "shared/shortcuts.js",
+        "content/video-manager.js",
+        "content/overlay.js",
+        "content/keyboard-controller.js",
+        "content/content.js"
+      ]
+    }
+  ]
+}
