@@ -1,0 +1,21 @@
+/* Host-page isolation for Yapless floating speed overlay */
+[data-yapless-overlay="true"] {
+  all: initial;
+  position: absolute;
+  z-index: 2147483647;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: normal;
+  display: block;
+}
+
+[data-yapless-overlay="true"][data-yapless-fixed="true"] {
+  position: fixed;
+}
+
+[data-yapless-overlay="true"][hidden] {
+  display: none !important;
+}

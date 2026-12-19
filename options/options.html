@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yapless — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8.5 8.2L13.2 12L8.5 15.8V8.2Z" fill="currentColor"/>
+            <path d="M13.5 8.2L18.2 12L13.5 15.8V8.2Z" fill="currentColor" fill-opacity="0.72"/>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-name">Yapless</span>
+          <span class="brand-sub">Settings</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" role="tablist" aria-label="Settings sections">
+        <button type="button" class="nav-item active" role="tab" aria-selected="true" data-tab="general">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="8" cy="8" r="1.8" fill="currentColor"/>
+          </svg>
+          <span>General</span>
+        </button>
+        <button type="button" class="nav-item" role="tab" aria-selected="false" data-tab="playback">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 3.8L12.2 8L4.5 12.2V3.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          <span>Playback</span>
+        </button>
+        <button type="button" class="nav-item" role="tab" aria-selected="false" data-tab="shortcuts">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="1.8" y="3.8" width="12.4" height="8.4" rx="1.8" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M4.5 6.8H6M7.5 6.8H9M10.5 6.8H11.5M5 9.6H11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <span>Shortcuts</span>
+        </button>
+        <button type="button" class="nav-item" role="tab" aria-selected="false" data-tab="overlay">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/>
+            <rect x="8.2" y="5" width="4" height="2.4" rx="0.8" fill="currentColor"/>
+          </svg>
+          <span>Overlay</span>
+        </button>
+        <button type="button" class="nav-item" role="tab" aria-selected="false" data-tab="appearance">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.2V3.6M8 12.4V13.8M2.2 8H3.6M12.4 8H13.8M3.9 3.9L4.9 4.9M11.1 11.1L12.1 12.1M12.1 3.9L11.1 4.9M4.9 11.1L3.9 12.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="8" cy="8" r="2.4" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+          <span>Appearance</span>
+        </button>
+        <button type="button" class="nav-item" role="tab" aria-selected="false" data-tab="statistics">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 12.5V8.5M8 12.5V3.5M13 12.5V6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>Statistics</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="save-toast" id="save-toast" aria-live="polite">Saved</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- GENERAL -->
+      <section class="tab-panel active" id="panel-general" role="tabpanel">
+        <header class="panel-header">
+          <h1>General</h1>
+          <p>Core extension behavior, supported video platforms, and per-site rules.</p>
+        </header>
+
+        <div class="card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="opt-enabled" class="setting-title">Enable Yapless</label>
+              <span class="setting-desc">Master switch for speed controls, shortcuts, and overlay across all tabs.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-enabled" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="opt-youtube-enabled" class="setting-title">YouTube support</label>
+              <span class="setting-desc">Enable speed control and SPA navigation handling on youtube.com and youtu.be.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-youtube-enabled" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="opt-html5-enabled" class="setting-title">Other HTML5 videos</label>
+              <span class="setting-desc">Enable speed control on all other websites with HTML5 &lt;video&gt; elements.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-html5-enabled" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="opt-remember-speed" class="setting-title">Remember preferred speed</label>
+              <span class="setting-desc">Carry over your last used playback rate to new videos and tabs.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-remember-speed" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Website Rules</h2>
+              <p class="card-desc">Choose whether to block specific domains or allow Yapless only on listed domains.</p>
+            </div>
+            <div class="segmented" id="site-mode-segmented" role="group" aria-label="Site list mode">
+              <button type="button" class="seg-btn" data-mode="blocklist">Blocklist</button>
+              <button type="button" class="seg-btn" data-mode="allowlist">Allowlist</button>
+            </div>
+          </div>
+
+          <form class="inline-form" id="site-add-form">
+            <input
+              type="text"
+              id="site-domain-input"
+              class="text-input"
+              placeholder="e.g. netflix.com or course.example.org"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="submit" class="btn btn-primary">Add domain</button>
+          </form>
+
+          <ul class="chip-list" id="site-rules-list" aria-live="polite"></ul>
+          <p class="empty-hint" id="site-rules-empty">No domains added yet.</p>
+        </div>
+
+        <div class="card danger-zone">
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Restore default settings</span>
+              <span class="setting-desc">Reset all preferences, shortcuts, presets, and overlay options back to defaults.</span>
+            </div>
+            <button type="button" class="btn btn-danger" id="btn-restore-defaults">Restore Defaults</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAYBACK -->
+      <section class="tab-panel" id="panel-playback" role="tabpanel" hidden>
+        <header class="panel-header">
+          <h1>Playback</h1>
+          <p>Configure speed limits, step increments, presets, and mouse wheel control.</p>
+        </header>
+
+        <div class="card">
+          <div class="setting-row stack-mobile">
+            <div class="setting-info">
+              <span class="setting-title">Speed increment</span>
+              <span class="setting-desc">Amount added or subtracted per shortcut press or button click.</span>
+            </div>
+            <div class="control-cluster">
+              <div class="pill-group" id="step-pills">
+                <button type="button" class="pill-btn" data-step="0.05">0.05×</button>
+                <button type="button" class="pill-btn" data-step="0.1">0.10×</button>
+                <button type="button" class="pill-btn" data-step="0.25">0.25×</button>
+                <button type="button" class="pill-btn" data-step="0.5">0.50×</button>
+              </div>
+              <input type="number" id="opt-speed-step" class="num-input" min="0.01" max="4" step="0.01" aria-label="Custom speed increment" />
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="opt-min-speed" class="setting-title">Minimum speed</label>
+              <span class="setting-desc">Lowest allowed playback rate (0.05× – 4.00×).</span>
+            </div>
+            <input type="number" id="opt-min-speed" class="num-input" min="0.05" max="4" step="0.05" />
+          </div>
+
+          <div class="setting-row stack-mobile">
+            <div class="setting-info">
+              <span class="setting-title">Maximum speed</span>
+              <span class="setting-desc">Highest allowed playback rate (up to 32×).</span>
+            </div>
+            <div class="control-cluster">
+              <div class="pill-group" id="max-speed-pills">
+                <button type="button" class="pill-btn" data-max="2">2×</button>
+                <button type="button" class="pill-btn" data-max="4">4×</button>
+                <button type="button" class="pill-btn" data-max="8">8×</button>
+                <button type="button" class="pill-btn" data-max="16">16×</button>
+              </div>
+              <input type="number" id="opt-max-speed" class="num-input" min="0.25" max="32" step="0.25" aria-label="Custom maximum speed" />
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="opt-default-speed" class="setting-title">Default playback rate</label>
+              <span class="setting-desc">Speed applied when resetting or when "Remember preferred speed" is off.</span>
+            </div>
+            <input type="number" id="opt-default-speed" class="num-input" min="0.05" max="32" step="0.05" />
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="opt-shift-wheel" class="setting-title">Shift + Mouse Wheel</label>
+              <span class="setting-desc">Hold Shift and scroll over any video to adjust speed smoothly.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-shift-wheel" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Speed Presets</h2>
+              <p class="card-desc">Quick-select buttons shown in the extension popup.</p>
+            </div>
+            <button type="button" class="btn btn-ghost" id="btn-reset-presets">Reset Presets</button>
+          </div>
+
+          <form class="inline-form" id="preset-add-form">
+            <input
+              type="number"
+              id="preset-value-input"
+              class="text-input"
+              min="0.1"
+              max="32"
+              step="0.05"
+              placeholder="Add speed (e.g. 1.35 or 3.5)"
+            />
+            <button type="submit" class="btn btn-primary">Add preset</button>
+          </form>
+
+          <div class="preset-chips" id="presets-list"></div>
+        </div>
+      </section>
+
+      <!-- SHORTCUTS -->
+      <section class="tab-panel" id="panel-shortcuts" role="tabpanel" hidden>
+        <header class="panel-header">
+          <h1>Shortcuts</h1>
+          <p>Click any shortcut field and press your desired key combination. Press Esc to cancel.</p>
+        </header>
+
+        <div class="card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Increase speed</span>
+              <span class="setting-desc">Speed up active video by one increment.</span>
+            </div>
+            <button type="button" class="shortcut-recorder" data-action="increase" id="shortcut-increase">
+              <span class="shortcut-label">+</span>
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Decrease speed</span>
+              <span class="setting-desc">Slow down active video by one increment.</span>
+            </div>
+            <button type="button" class="shortcut-recorder" data-action="decrease" id="shortcut-decrease">
+              <span class="shortcut-label">-</span>
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Reset speed</span>
+              <span class="setting-desc">Return active video to your default playback rate.</span>
+            </div>
+            <button type="button" class="shortcut-recorder" data-action="reset" id="shortcut-reset">
+              <span class="shortcut-label">*</span>
+            </button>
+          </div>
+
+          <div class="inline-alert" id="shortcut-error" role="alert" hidden></div>
+
+          <div class="card-footer">
+            <button type="button" class="btn btn-ghost" id="btn-reset-shortcuts">Reset Shortcuts to Defaults</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- OVERLAY -->
+      <section class="tab-panel" id="panel-overlay" role="tabpanel" hidden>
+        <header class="panel-header">
+          <h1>Overlay</h1>
+          <p>Customize the on-video speed badge appearance, position, and controls.</p>
+        </header>
+
+        <div class="card">
+          <div class="setting-row stack-mobile">
+            <div class="setting-info">
+              <span class="setting-title">Display mode</span>
+              <span class="setting-desc">Always visible, show briefly on change, minimal pill, or hidden.</span>
+            </div>
+            <div class="segmented" id="overlay-mode-segmented">
+              <button type="button" class="seg-btn" data-mode="always">Always</button>
+              <button type="button" class="seg-btn" data-mode="hide-show">Hide / Show</button>
+              <button type="button" class="seg-btn" data-mode="simple">Simple</button>
+              <button type="button" class="seg-btn" data-mode="none">None</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Position</span>
+              <span class="setting-desc">Anchor corner or edge inside the video frame.</span>
+            </div>
+            <div class="position-grid" id="overlay-position-grid" role="group" aria-label="Overlay position">
+              <button type="button" class="pos-cell" data-pos="top-left" title="Top Left">TL</button>
+              <button type="button" class="pos-cell" data-pos="top-middle" title="Top Middle">TM</button>
+              <button type="button" class="pos-cell" data-pos="top-right" title="Top Right">TR</button>
+              <button type="button" class="pos-cell" data-pos="bottom-left" title="Bottom Left">BL</button>
+              <button type="button" class="pos-cell" data-pos="bottom-middle" title="Bottom Middle">BM</button>
+              <button type="button" class="pos-cell" data-pos="bottom-right" title="Bottom Right">BR</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="opt-overlay-opacity" class="setting-title">Opacity</label>
+              <span class="setting-desc">Overall overlay visibility.</span>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" id="opt-overlay-opacity" min="0.1" max="1" step="0.05" />
+              <span class="slider-val" id="val-overlay-opacity">90%</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="opt-overlay-bg-opacity" class="setting-title">Background opacity</label>
+              <span class="setting-desc">Backdrop darkness behind the speed readout.</span>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" id="opt-overlay-bg-opacity" min="0" max="1" step="0.05" />
+              <span class="slider-val" id="val-overlay-bg-opacity">78%</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Size</span>
+              <span class="setting-desc">Compact takes less space on small players.</span>
+            </div>
+            <div class="segmented" id="overlay-size-segmented">
+              <button type="button" class="seg-btn" data-size="compact">Compact</button>
+              <button type="button" class="seg-btn" data-size="normal">Normal</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="opt-overlay-duration" class="setting-title">Hide / Show duration (ms)</label>
+              <span class="setting-desc">How long the overlay stays visible after a speed change in Hide/Show mode.</span>
+            </div>
+            <input type="number" id="opt-overlay-duration" class="num-input" min="100" max="10000" step="100" />
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="opt-overlay-rounded" class="setting-title">Rounded corners</label>
+              <span class="setting-desc">Use pill-shaped rounded corners on the overlay container.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-overlay-rounded" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="opt-overlay-buttons" class="setting-title">Show [-] and [+] buttons</label>
+              <span class="setting-desc">Display interactive step buttons directly on the overlay.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-overlay-buttons" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="opt-overlay-settings-icon" class="setting-title">Show settings icon</label>
+              <span class="setting-desc">Quick gear button on the overlay to open this settings page.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-overlay-settings-icon" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- APPEARANCE -->
+      <section class="tab-panel" id="panel-appearance" role="tabpanel" hidden>
+        <header class="panel-header">
+          <h1>Appearance</h1>
+          <p>Choose the color theme for the Yapless popup and settings pages.</p>
+        </header>
+
+        <div class="card">
+          <div class="theme-cards" id="theme-selector" role="radiogroup" aria-label="Theme">
+            <button type="button" class="theme-card" data-theme="dark">
+              <span class="theme-preview theme-preview-dark">
+                <span class="tp-bar"></span>
+                <span class="tp-block"></span>
+              </span>
+              <span class="theme-name">Dark</span>
+              <span class="theme-hint">Charcoal surface, low glare</span>
+            </button>
+
+            <button type="button" class="theme-card" data-theme="light">
+              <span class="theme-preview theme-preview-light">
+                <span class="tp-bar"></span>
+                <span class="tp-block"></span>
+              </span>
+              <span class="theme-name">Light</span>
+              <span class="theme-hint">Crisp white &amp; slate</span>
+            </button>
+
+            <button type="button" class="theme-card" data-theme="system">
+              <span class="theme-preview theme-preview-system">
+                <span class="tp-bar"></span>
+                <span class="tp-block"></span>
+              </span>
+              <span class="theme-name">System</span>
+              <span class="theme-hint">Match OS preference</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATISTICS -->
+      <section class="tab-panel" id="panel-statistics" role="tabpanel" hidden>
+        <header class="panel-header">
+          <h1>Statistics</h1>
+          <p>Estimated time saved by watching videos faster than 1.00×.</p>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Estimated Time Saved</span>
+            <span class="stat-value" id="stat-time-saved">0s</span>
+            <span class="stat-note">Estimate based on active playback time and playback rate above 1.00×.</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Active Playback Tracked</span>
+            <span class="stat-value" id="stat-total-watched">0s</span>
+            <span class="stat-note">Total wall-clock video playback time observed while Yapless was active.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-title">Reset statistics</span>
+              <span class="setting-desc">Clear saved time and watched playback counters back to zero.</span>
+            </div>
+            <button type="button" class="btn btn-danger" id="btn-reset-stats">Reset Statistics</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/utils.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="../shared/shortcuts.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

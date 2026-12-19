@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yapless — Video Speed Controller</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8.5 8.2L13.2 12L8.5 15.8V8.2Z" fill="currentColor"/>
+            <path d="M13.5 8.2L18.2 12L13.5 15.8V8.2Z" fill="currentColor" fill-opacity="0.72"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Yapless</span>
+          <span class="brand-sub">Video Speed Controller</span>
+        </div>
+      </div>
+
+      <label class="switch" title="Enable or disable Yapless globally">
+        <input type="checkbox" id="global-toggle" aria-label="Enable Yapless globally" />
+        <span class="switch-track">
+          <span class="switch-thumb"></span>
+        </span>
+      </label>
+    </header>
+
+    <!-- Status Bar -->
+    <section class="status-bar" aria-live="polite">
+      <div class="status-left">
+        <span class="status-dot" id="video-dot" data-state="idle"></span>
+        <span class="status-label" id="video-status-text">Checking page…</span>
+      </div>
+      <div class="status-right">
+        <span class="site-host" id="site-hostname" title="">—</span>
+        <span class="site-badge" id="site-badge" data-state="neutral">—</span>
+      </div>
+    </section>
+
+    <!-- Main Speed Controller -->
+    <section class="speed-card">
+      <div class="speed-readout-row">
+        <span class="speed-caption">Playback Speed</span>
+        <span class="speed-range-hint" id="speed-range-hint">0.25× – 16×</span>
+      </div>
+      <div class="speed-display-wrap">
+        <div class="speed-value" id="speed-value">1.00×</div>
+      </div>
+      <div class="speed-controls">
+        <button type="button" class="ctrl-btn" id="btn-decrease" title="Decrease speed">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8H12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>Slower</span>
+        </button>
+        <button type="button" class="ctrl-btn ctrl-btn-reset" id="btn-reset" title="Reset to default speed">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.2 8A4.8 4.8 0 1 1 4.6 11.4M3.2 4.4V8H6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Reset</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="btn-increase" title="Increase speed">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 3.5V12.5M3.5 8H12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>Faster</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Presets -->
+    <section class="presets-section">
+      <div class="section-label-row">
+        <span class="section-label">Presets</span>
+      </div>
+      <div class="presets-grid" id="presets-grid"></div>
+    </section>
+
+    <!-- Quick Actions -->
+    <footer class="quick-actions">
+      <button type="button" class="action-btn" id="btn-toggle-site" title="Toggle Yapless on current site">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M2.8 8H13.2M8 2.5C9.5 4.2 10.2 6 10.2 8C10.2 10 9.5 11.8 8 13.5M8 2.5C6.5 4.2 5.8 6 5.8 8C5.8 10 6.5 11.8 8 13.5" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+        <span id="btn-toggle-site-label">Disable on site</span>
+      </button>
+
+      <button type="button" class="action-btn" id="btn-toggle-overlay" title="Toggle on-video overlay">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="2" y="3.2" width="12" height="9.6" rx="2" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="8.2" y="5.2" width="4" height="2.4" rx="0.8" fill="currentColor"/>
+        </svg>
+        <span id="btn-toggle-overlay-label">Overlay</span>
+      </button>
+
+      <button type="button" class="action-btn action-btn-icon" id="btn-open-options" title="Open Settings" aria-label="Open Settings">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M6.7 2.2H9.3L9.7 3.7C10.1 3.85 10.5 4.05 10.85 4.3L12.3 3.7L13.6 5.95L12.45 7C12.5 7.33 12.5 7.67 12.45 8L13.6 9.05L12.3 11.3L10.85 10.7C10.5 10.95 10.1 11.15 9.7 11.3L9.3 12.8H6.7L6.3 11.3C5.9 11.15 5.5 10.95 5.15 10.7L3.7 11.3L2.4 9.05L3.55 8C3.5 7.67 3.5 7.33 3.55 7L2.4 5.95L3.7 3.7L5.15 4.3C5.5 4.05 5.9 3.85 6.3 3.7L6.7 2.2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+          <circle cx="8" cy="7.5" r="1.75" stroke="currentColor" stroke-width="1.3"/>
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/utils.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

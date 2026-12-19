@@ -42,11 +42,10 @@ Yapless/
 │   ├── utils.js                   # Speed math, URL/site matching, settings validation
 │   ├── storage.js                 # chrome.storage.local wrapper & change listener
 │   └── shortcuts.js               # Key matching, binding formatting, conflict & editable checks
-├── icons/
-│   ├── icon16.png
-│   ├── icon48.png
-│   └── icon128.png
-└── video-studio/                  # Product explainer video source (HTML/CSS/JS + audio/render scripts)
+└── icons/
+    ├── icon16.png
+    ├── icon48.png
+    └── icon128.png
 ```
 
 ## Installation (Load Unpacked in Chrome)
