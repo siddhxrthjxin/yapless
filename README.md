@@ -2,6 +2,17 @@
 
 Yapless is a Manifest V3 Chrome extension for controlling video playback speed on YouTube and HTML5 video players with customizable keyboard shortcuts, an on-video Shadow DOM overlay, site rules, and estimated time-saved statistics.
 
+## Screenshots
+
+### On-Video Overlay
+![Yapless overlay running at 1.75x on YouTube](yapless-overlay-demo.jpg)
+
+### Settings — Playback & Presets
+![Yapless Playback settings page](yapless-settings-playback.png)
+
+### Settings — Overlay Customization
+![Yapless Overlay customization settings page](yapless-settings-overlay.png)
+
 ## Features
 
 - **Universal HTML5 & YouTube Support**: Automatically detects `<video>` elements (including open Shadow DOMs and YouTube SPA navigation) and preserves audio pitch (`preservesPitch`).
@@ -19,7 +30,7 @@ Yapless is a Manifest V3 Chrome extension for controlling video playback speed o
 ## Project Structure
 
 ```text
-Yapless/
+yapless/
 ├── manifest.json                  # Chrome Extension Manifest V3 configuration
 ├── background/
 │   └── service-worker.js          # Initializes defaults on install, handles OPEN_OPTIONS
