@@ -1,0 +1,14 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archives & local artifacts
+*.zip
+*.crx
+*.pem
+
+# Editor / tooling
+.vscode/
+.idea/
+node_modules/
