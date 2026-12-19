@@ -32,6 +32,39 @@ Yapless is a Manifest V3 Chrome extension for controlling video playback speed o
 - **Playback Controls & Persistence**: Configurable speed step, min/max bounds (`0.05×`–`32×`), default speed, optional "Remember preferred speed between videos", and custom preset pills.
 - **Estimated Time Saved**: Tracks active playback time above `1×` (`elapsed * (rate - 1)`) and displays an estimated time-saved counter in Settings.
 
+## Footprint & Performance
+
+Yapless is built with **zero dependencies**, **zero build steps**, **zero remote fonts or scripts**, and **zero network requests**.
+
+### Runtime Size Breakdown
+
+| Component | Files | Raw Size | Gzipped |
+| :--- | :---: | :---: | :---: |
+| Content scripts (`JS` + `CSS`) | 5 | 46.1 KB | 10.5 KB |
+| Shared modules (`JS`) | 4 | 21.2 KB | 5.6 KB |
+| Background service worker | 1 | 1.2 KB | 0.5 KB |
+| Popup UI (`HTML` + `CSS` + `JS`) | 3 | 26.4 KB | 6.4 KB |
+| Settings UI (`HTML` + `CSS` + `JS`) | 3 | 52.6 KB | 10.3 KB |
+| Icons (`PNG`) | 3 | 5.3 KB | 5.4 KB |
+| `manifest.json` | 1 | 1.2 KB | 0.5 KB |
+| **Total runtime extension** | **20** | **154.1 KB** | **39.3 KB** |
+| **Injected per webpage** | **9** | **67.3 KB** | **16.2 KB** |
+
+### Microbenchmarks
+
+Measured locally with `perf_hooks` on Node.js `v22.18.0` (1,000-iteration warmup before timing):
+
+| Operation | Avg. Time | Batch Timing |
+| :--- | :---: | :---: |
+| Cold load shared modules (4 files) | 8.71 ms | — |
+| YouTube host check (`isYouTubeHost`) | 0.071 µs/op | 7.10 ms / 100,000 ops |
+| Shortcut match (`matchesShortcut`) | 0.079 µs/op | 7.88 ms / 100,000 ops |
+| Clamp + format speed (`clampSpeed` + `formatSpeed`) | 0.134 µs/op | 13.38 ms / 100,000 ops |
+| Site rule check (`isSiteEnabled`, 4-domain blocklist) | 0.610 µs/op | 60.96 ms / 100,000 ops |
+| Full settings validation (`validateSettings`) | 1.721 µs/op | 86.07 ms / 50,000 ops |
+
+*Size totals cover runtime extension files only (excluding `README.md`, `LICENSE`, `.gitignore`, and documentation screenshots).*
+
 ## Project Structure
 
 ```text
