@@ -5,7 +5,12 @@ Yapless is a Manifest V3 Chrome extension for controlling video playback speed o
 ## Screenshots
 
 ### On-Video Overlay
-![Yapless overlay running at 1.75x on YouTube](yapless-overlay-demo.jpg)
+![Yapless floating pill overlay at 1.75x](yapless-overlay-demo.png)
+
+### Extension Popup Menu
+<p align="center">
+  <img src="yapless-popup-menu.png" alt="Yapless extension popup menu" width="420" />
+</p>
 
 ### Settings — Playback & Presets
 ![Yapless Playback settings page](yapless-settings-playback.png)
