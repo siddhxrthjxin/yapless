@@ -8,13 +8,9 @@ chrome.runtime.onInstalled.addListener(async () => {
     const existing = await chrome.storage.local.get(keys);
     const updates = {};
 
-    if (!existing || !existing[Yapless.storage.SETTINGS_KEY]) {
-      updates[Yapless.storage.SETTINGS_KEY] = Yapless.utils.validateSettings(Yapless.DEFAULTS);
-    } else {
-      updates[Yapless.storage.SETTINGS_KEY] = Yapless.utils.validateSettings(
-        existing[Yapless.storage.SETTINGS_KEY]
-      );
-    }
+    updates[Yapless.storage.SETTINGS_KEY] = Yapless.utils.validateSettings(
+      existing && existing[Yapless.storage.SETTINGS_KEY]
+    );
 
     if (!existing || !existing[Yapless.storage.STATS_KEY]) {
       updates[Yapless.storage.STATS_KEY] = { ...Yapless.STATS_DEFAULTS };
