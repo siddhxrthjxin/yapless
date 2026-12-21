@@ -34,7 +34,7 @@
       this._lastFlushTime = Date.now();
       this._statsTimer = null;
       this._urlCheckTimer = null;
-      this._rescanQueued = false;
+      this._rescanTimer = null;
 
       this._onNavigate = this._handleNavigation.bind(this);
       this._onVisibilityChange = this._handleVisibilityChange.bind(this);
@@ -81,6 +81,10 @@
       if (this._urlCheckTimer) {
         clearInterval(this._urlCheckTimer);
         this._urlCheckTimer = null;
+      }
+      if (this._rescanTimer) {
+        clearTimeout(this._rescanTimer);
+        this._rescanTimer = null;
       }
 
       window.removeEventListener("yt-navigate-finish", this._onNavigate, true);
@@ -223,19 +227,19 @@
     }
 
     _queueRescan() {
-      if (this._rescanQueued || this.destroyed) {
+      if (this._rescanTimer || this.destroyed) {
         return;
       }
-      this._rescanQueued = true;
-      queueMicrotask(() => {
-        this._rescanQueued = false;
+      this._rescanTimer = setTimeout(() => {
+        this._rescanTimer = null;
         if (this.destroyed) {
           return;
         }
         this._pruneDisconnected();
         this._scanRoot(document);
         this._updateActiveVideo();
-      });
+        this.onVideosChange(this.getVideos());
+      }, 250);
     }
 
     _observeRoot(root) {
@@ -248,26 +252,30 @@
         if (this.destroyed) {
           return;
         }
+        let needsDeepScan = false;
         let changed = false;
         for (let i = 0; i < mutations.length; i++) {
           const m = mutations[i];
           if (m.addedNodes) {
             for (let j = 0; j < m.addedNodes.length; j++) {
               const node = m.addedNodes[j];
-              if (node && node.nodeType === 1) {
-                if (this._scanElement(node)) {
-                  changed = true;
-                }
+              if (!node || node.nodeType !== 1) continue;
+              if (node.tagName === "VIDEO") {
+                if (this._attachVideo(node)) changed = true;
+              } else {
+                needsDeepScan = true;
               }
             }
           }
           if (m.removedNodes && m.removedNodes.length > 0) {
             for (let j = 0; j < m.removedNodes.length; j++) {
               const node = m.removedNodes[j];
-              if (node && node.nodeType === 1) {
-                if (node.tagName === "VIDEO" || (typeof node.querySelector === "function" && node.querySelector("video"))) {
-                  changed = true;
-                }
+              if (
+                node &&
+                node.nodeType === 1 &&
+                (node.tagName === "VIDEO" || (typeof node.querySelector === "function" && node.querySelector("video")))
+              ) {
+                changed = true;
               }
             }
           }
@@ -276,6 +284,9 @@
           this._pruneDisconnected();
           this._updateActiveVideo();
           this.onVideosChange(this.getVideos());
+        }
+        if (needsDeepScan) {
+          this._queueRescan();
         }
       });
 
@@ -300,39 +311,6 @@
           if (all[i].shadowRoot) {
             this._observeRoot(all[i].shadowRoot);
             if (this._scanRoot(all[i].shadowRoot)) {
-              added = true;
-            }
-          }
-        }
-      }
-      return added;
-    }
-
-    _scanElement(el) {
-      let added = false;
-      if (el.tagName === "VIDEO") {
-        if (this._attachVideo(el)) {
-          added = true;
-        }
-      }
-      if (el.shadowRoot) {
-        this._observeRoot(el.shadowRoot);
-        if (this._scanRoot(el.shadowRoot)) {
-          added = true;
-        }
-      }
-      if (typeof el.querySelectorAll === "function") {
-        const videos = el.querySelectorAll("video");
-        for (let i = 0; i < videos.length; i++) {
-          if (this._attachVideo(videos[i])) {
-            added = true;
-          }
-        }
-        const descendants = el.querySelectorAll("*");
-        for (let i = 0; i < descendants.length; i++) {
-          if (descendants[i].shadowRoot) {
-            this._observeRoot(descendants[i].shadowRoot);
-            if (this._scanRoot(descendants[i].shadowRoot)) {
               added = true;
             }
           }
@@ -510,6 +488,9 @@
       meta.targetSpeed = currentRate;
       if (video === this.activeVideo) {
         this.sessionSpeed = currentRate;
+        if (this.settings.rememberSpeed && Yapless.storage) {
+          Yapless.storage.saveSettings({ lastSpeed: currentRate }).catch(() => {});
+        }
         this.onSpeedChange(currentRate, video);
       }
     }

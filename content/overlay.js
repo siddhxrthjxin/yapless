@@ -180,6 +180,7 @@
 
       this.activeVideo = null;
       this.currentContainer = null;
+      this._origContainerPos = null;
       this.currentSpeed = 1.0;
       this.hideTimer = null;
       this.destroyed = false;
@@ -211,6 +212,7 @@
       }
       this.destroyed = true;
       this._clearHideTimer();
+      this._restoreContainerPosition();
 
       document.removeEventListener("fullscreenchange", this._onFullscreenChange, true);
       if (this._mediaQuery && typeof this._mediaQuery.removeEventListener === "function") {
@@ -416,6 +418,10 @@
         return;
       }
 
+      if (this.currentContainer && this.currentContainer !== container) {
+        this._restoreContainerPosition();
+      }
+
       const isRootContainer = container === document.body || container === document.documentElement;
       if (isRootContainer) {
         this.host.setAttribute("data-yapless-fixed", "true");
@@ -424,6 +430,9 @@
         try {
           const computed = global.getComputedStyle(container);
           if (computed && computed.position === "static") {
+            if (this.currentContainer !== container) {
+              this._origContainerPos = container.style.position;
+            }
             container.style.position = "relative";
           }
         } catch (_err) {
@@ -437,8 +446,20 @@
       this.currentContainer = container;
     }
 
+    _restoreContainerPosition() {
+      if (this.currentContainer && this._origContainerPos !== null) {
+        try {
+          this.currentContainer.style.position = this._origContainerPos;
+        } catch (_err) {
+          // ignore
+        }
+      }
+      this._origContainerPos = null;
+    }
+
     _detachHost() {
       this._clearHideTimer();
+      this._restoreContainerPosition();
       if (this.host) {
         this.host.hidden = true;
         if (this.host.parentNode) {

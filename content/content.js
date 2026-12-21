@@ -5,6 +5,8 @@
 
   const hostname = Yapless.utils.getHostname(typeof location !== "undefined" ? location.href : "");
   const isYouTube = Yapless.utils.isYouTubeHost(hostname);
+  const isTopFrame = typeof window !== "undefined" ? window === window.top : true;
+  const VALID_OVERLAY_MODES = new Set(["always", "hide-show", "simple", "none"]);
 
   let currentSettings = Yapless.DEFAULTS;
   let videoManager = null;
@@ -155,47 +157,53 @@
 
     switch (message.type) {
       case "GET_STATUS": {
-        sendResponse(getStatusPayload());
+        const payload = getStatusPayload();
+        // Let a subframe with a real video answer first; top frame answers only if it has one
+        if (!payload.hasVideo) {
+          return false;
+        }
+        sendResponse(payload);
         return false;
       }
 
       case "SET_SPEED": {
-        if (!active || !videoManager) {
-          sendResponse({ ok: false, error: "Extension disabled on this site", ...getStatusPayload() });
+        if (!active || !videoManager || !videoManager.getActiveVideo()) {
           return false;
         }
         const speed = videoManager.setSpeed(message.speed);
         if (overlayManager) overlayManager.flash();
-        sendResponse({ ok: true, speed, hasVideo: Boolean(videoManager.getActiveVideo()) });
+        sendResponse({ ok: true, speed, hasVideo: true });
         return false;
       }
 
       case "ADJUST_SPEED": {
-        if (!active || !videoManager) {
-          sendResponse({ ok: false, error: "Extension disabled on this site", ...getStatusPayload() });
+        if (!active || !videoManager || !videoManager.getActiveVideo()) {
           return false;
         }
         const delta = Number.isFinite(Number(message.delta)) ? Number(message.delta) : currentSettings.speedStep;
         const speed = videoManager.adjustSpeed(delta);
         if (overlayManager) overlayManager.flash();
-        sendResponse({ ok: true, speed, hasVideo: Boolean(videoManager.getActiveVideo()) });
+        sendResponse({ ok: true, speed, hasVideo: true });
         return false;
       }
 
       case "RESET_SPEED": {
-        if (!active || !videoManager) {
-          sendResponse({ ok: false, error: "Extension disabled on this site", ...getStatusPayload() });
+        if (!active || !videoManager || !videoManager.getActiveVideo()) {
           return false;
         }
         const speed = videoManager.resetSpeed();
         if (overlayManager) overlayManager.flash();
-        sendResponse({ ok: true, speed, hasVideo: Boolean(videoManager.getActiveVideo()) });
+        sendResponse({ ok: true, speed, hasVideo: true });
         return false;
       }
 
       case "TOGGLE_OVERLAY": {
+        if (!isTopFrame) {
+          return false;
+        }
         const currentMode = currentSettings.overlay ? currentSettings.overlay.mode : "always";
-        const nextMode = currentMode === "none" ? lastVisibleOverlayMode || "always" : "none";
+        const requested = VALID_OVERLAY_MODES.has(message.mode) ? message.mode : null;
+        const nextMode = requested || (currentMode === "none" ? lastVisibleOverlayMode || "always" : "none");
         Yapless.storage
           .saveSettings({ overlay: { mode: nextMode } })
           .then((updated) => {
